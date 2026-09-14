@@ -1,8 +1,8 @@
 name: Main Workflow
 on:
-  push:
+  push: # On-Pushing Trigger
 jobs:
-  call-reusable-workflow:
-    uses: ./.github/workflows/reusable_workflow.yml
-    with:
+  call-reusable-workflow: # Job Name 
+    uses: ./.github/workflows/reusable_workflow.yml # It uses this path 
+    with: # with is an parameter to use username value
       username: "Abimanyu"
