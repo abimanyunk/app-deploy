@@ -1,0 +1,8 @@
+name: Main Workflow
+on:
+  push:
+jobs:
+  call-reusable-workflow:
+    uses: ./.github/workflows/reusable_workflow.yml
+    with:
+      username: "Abimanyu"
