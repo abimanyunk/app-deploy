@@ -1,0 +1,14 @@
+name: Reusable Workflow
+on: 
+  workflow_call: # It run only when the workflow run 
+    inputs: # It required input when its called 
+      username: 
+        required: true # Its is Manantory
+        type: string # What type it is required
+jobs:
+  say-hello: # Jobs name (any name)
+    runs-on: ubuntu-latest # This application run on ubuntu os which is in github manager
+    steps:
+      - name: say hello # Steps name
+        run: echo "Hello ${{ inputs.username }}"
+      
