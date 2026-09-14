@@ -1,0 +1,23 @@
+name: SAST CodeQL
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  codeQL:
+    name: CodeQL SAST Scan
+    runs-on: ubuntu-latest
+    permissions: 
+      contents: read
+      security-events: write
+    steps:
+      - name: checkout code # Checkout the github code
+        uses: actions/checkout@v7
+      - name: Intialize codeQL
+        uses: github/codeql-action/init@v4 # Intilize the codeQL
+        with:
+          languages: python # 
+      - name: Analyze the code
+        uses: github/codeql-action/analysis@v4
+          
